@@ -57,13 +57,13 @@ public class Controller {
     public void newGameForDifficulty(int level) {
         switch (level) {
             case 1:
-                newGame(16, 16, 0.15);
+                newGame(16, 16, main.E_DENSITY);
                 break;
             case 2:
-                newGame(16, 30, 0.20);
+                newGame(16, 30, main.I_DENSITY);
                 break;
             default:
-                newGame(9, 9, 0.12);
+                newGame(9, 9, main.B_DENSITY);
                 break;
         }
     }
