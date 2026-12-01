@@ -5,7 +5,6 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 import java.awt.BorderLayout;
@@ -25,7 +24,6 @@ public class MSView extends JPanel {
     private final JComboBox<String> difficultySelector =
             new JComboBox<>(new String[]{"Beginner", "Intermediate", "Expert"});
     private final JPanel boardPanel = new JPanel();
-    private final JScrollPane boardScrollPane = new JScrollPane(boardPanel);
     private final Timer timer;
     private int secondsElapsed;
 
@@ -59,8 +57,7 @@ public class MSView extends JPanel {
         add(gameStatus, BorderLayout.SOUTH);
 
         boardPanel.setBackground(Color.black);
-        boardScrollPane.setBorder(BorderFactory.createEmptyBorder());
-        add(boardScrollPane, BorderLayout.CENTER);
+        add(boardPanel, BorderLayout.CENTER);
 
         timer = new Timer(1000, event -> {
             secondsElapsed++;
@@ -103,9 +100,6 @@ public class MSView extends JPanel {
             }
         }
 
-        int width = Math.min(boardWidth, 720);
-        int height = Math.min(boardHeight, 620);
-        boardScrollPane.setPreferredSize(new Dimension(width, height));
         boardPanel.revalidate();
         boardPanel.repaint();
         revalidate();
