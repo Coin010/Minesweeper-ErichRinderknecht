@@ -1,6 +1,6 @@
 public class GameOverException extends Exception {
-    private String WIN;
-    private String LOSE;
+    private static final long serialVersionUID = 1L;
+
     public GameOverException(String message) {
         super(message);
     }
